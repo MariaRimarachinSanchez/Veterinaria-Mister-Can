@@ -1,0 +1,33 @@
+@startuml
+!include estilo2.iuml
+left to right direction
+actor "Operador\ndel sistema" as O
+rectangle "Sistema de gestión veterinaria Mister Can" {
+ usecase "Registrar cliente" as U1
+ usecase "Registrar mascota" as U2
+ usecase "Registrar veterinario" as U3
+ usecase "Registrar consulta" as U4
+ usecase "Registrar tratamiento" as U5
+ usecase "Buscar registros por nombre" as U6
+ usecase "Consultar historial médico" as U7
+ usecase "Consultar reporte" as U8
+ usecase "Validar y guardar datos" as V
+ usecase "Informar datos dañados" as X
+ usecase "Iniciar el sistema" as I
+}
+O -- I
+O -- U1
+O -- U2
+O -- U3
+O -- U4
+O -- U5
+O -- U6
+O -- U7
+O -- U8
+U1 ..> V : <<include>>
+U2 ..> V : <<include>>
+U3 ..> V : <<include>>
+U4 ..> V : <<include>>
+U5 ..> V : <<include>>
+I <.. X : <<extend>>
+@enduml

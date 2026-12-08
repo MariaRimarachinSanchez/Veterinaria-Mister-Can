@@ -1,0 +1,102 @@
+@startuml
+!include estilo.iuml
+skinparam nodesep 50
+skinparam ranksep 80
+abstract class Persona {
+ - id: int {readOnly}
+ - nombre: String
+ - telefono: String
+ # Persona(id: int, nombre: String, telefono: String)
+ + getId(): int
+ + getNombre(): String
+ + setNombre(nombre: String): void
+ + getTelefono(): String
+ + setTelefono(telefono: String): void
+ + {abstract} obtenerRol(): String
+ + {abstract} mostrarDatos(): void
+}
+abstract class Empleado {
+ - codigoEmpleado: String
+ # Empleado(id: int, nombre: String, telefono: String, codigoEmpleado: String)
+ + getCodigoEmpleado(): String
+ + setCodigoEmpleado(codigoEmpleado: String): void
+}
+interface Registrable <<interface>> {
+ + obtenerId(): int
+ + aLineaArchivo(): String
+ + mostrarDatos(): void
+}
+class Cliente {
+ - direccion: String
+ + Cliente(id: int, nombre: String, telefono: String, direccion: String)
+ + getDireccion(): String
+ + setDireccion(direccion: String): void
+ + obtenerRol(): String
+ + obtenerId(): int
+ + aLineaArchivo(): String
+ + mostrarDatos(): void
+}
+class Veterinario {
+ - especialidad: String
+ + Veterinario(id: int, nombre: String, especialidad: String, telefono: String)
+ + getEspecialidad(): String
+ + setEspecialidad(especialidad: String): void
+ + obtenerRol(): String
+ + obtenerId(): int
+ + aLineaArchivo(): String
+ + mostrarDatos(): void
+}
+class Mascota {
+ - idMascota: int {readOnly}
+ - nombre: String
+ - especie: String
+ - raza: String
+ - edad: int
+ + Mascota(idMascota: int, nombre: String, especie: String, raza: String, edad: int)
+ + getters y setters de sus atributos (ID sin setter)
+ + getPropietario(): Cliente
+ + setPropietario(propietario: Cliente): void
+ + obtenerId(): int
+ + aLineaArchivo(): String
+ + mostrarDatos(): void
+}
+class Consulta {
+ - idConsulta: int {readOnly}
+ - fecha: String
+ - motivo: String
+ - diagnostico: String
+ - observaciones: String
+ + Consulta(idConsulta: int, fecha: String, motivo: String, diagnostico: String, observaciones: String)
+ + getters y setters de sus atributos (ID sin setter)
+ + setMascota(mascota: Mascota): void
+ + setVeterinario(veterinario: Veterinario): void
+ + setTratamiento(tratamiento: Tratamiento): void
+ + obtenerId(): int
+ + aLineaArchivo(): String
+ + mostrarDatos(): void
+}
+class Tratamiento {
+ - idTratamiento: int {readOnly}
+ - nombre: String
+ - descripcion: String
+ - duracion: String
+ - costo: double
+ + Tratamiento(idTratamiento: int, nombre: String, descripcion: String, duracion: String, costo: double)
+ + getters y setters de sus atributos (ID sin setter)
+ + obtenerId(): int
+ + aLineaArchivo(): String
+ + mostrarDatos(): void
+}
+Persona <|-- Cliente
+Persona <|-- Empleado
+Empleado <|-- Veterinario
+Cliente "propietario 1  " <-- "0..*  " Mascota
+Veterinario "veterinario 1    " <-- "0..*    " Consulta
+Mascota "mascota 1  " <-- "0..*  " Consulta
+Consulta "1   " --> "tratamiento 0..1   " Tratamiento
+Registrable <|.. Cliente
+Registrable <|.. Veterinario
+Registrable <|.. Mascota
+Registrable <|.. Consulta
+Registrable <|.. Tratamiento
+@enduml

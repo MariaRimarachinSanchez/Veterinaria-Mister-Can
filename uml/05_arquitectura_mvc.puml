@@ -1,0 +1,31 @@
+@startuml
+!include estilo.iuml
+hide members
+skinparam nodesep 40
+skinparam ranksep 40
+package "Vista" {
+ class VentanaPrincipal
+ class "Paneles\n(Clientes, Mascotas, Veterinarios, Consultas,\nTratamientos, Historial, Reportes, Inicio)" as Paneles
+ class "MenuVeterinaria\n(consola)" as Menu
+}
+package "Controlador" {
+ class ControladorVeterinaria
+}
+package "Modelo" {
+ class GestionVeterinaria
+ class "Entidades\n(Cliente, Mascota, Veterinario,\nConsulta, Tratamiento)" as Entidades
+}
+package "Persistencia" {
+ class "Archivos\n(Clientes, Mascotas, Veterinarios,\nConsultas, Tratamientos)" as Archivos
+ class "datos/*.txt" as TXT <<archivo>>
+}
+VentanaPrincipal "1" *-right- "8" Paneles
+Paneles --> ControladorVeterinaria : solicita
+Menu --> ControladorVeterinaria : solicita
+VentanaPrincipal ..> ControladorVeterinaria : <<create>>
+ControladorVeterinaria --> GestionVeterinaria : valida y agrega
+ControladorVeterinaria --> Archivos : guarda y carga
+GestionVeterinaria o-- Entidades
+Archivos --> TXT
+Archivos .left.> GestionVeterinaria : <<use>>
+@enduml

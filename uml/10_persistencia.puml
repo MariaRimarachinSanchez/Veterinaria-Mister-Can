@@ -1,0 +1,52 @@
+@startuml
+!include estilo2.iuml
+hide circle
+hide methods
+class "clientes.txt" as C <<archivo>> {
+ <b>id</b>
+ nombre
+ telefono
+ direccion
+}
+class "mascotas.txt" as M <<archivo>> {
+ <b>id</b>
+ nombre
+ especie
+ raza
+ edad
+ //idPropietario//
+}
+class "veterinarios.txt" as V <<archivo>> {
+ <b>id</b>
+ nombre
+ especialidad
+ telefono
+}
+class "consultas.txt" as K <<archivo>> {
+ <b>id</b>
+ fecha
+ motivo
+ diagnostico
+ observaciones
+ //idMascota//
+ //idVeterinario//
+}
+class "tratamientos.txt" as T <<archivo>> {
+ <b>id</b>
+ nombre
+ descripcion
+ duracion
+ costo
+ //idConsulta//
+}
+C "1" <-right- "0..*" M : idPropietario
+M "1" <-right- "0..*" K : idMascota
+V "1" <-down- "0..*" K : idVeterinario
+K "1" <-right- "0..1" T : idConsulta
+note bottom of C
+ Orden de carga: clientes, mascotas,
+ veterinarios, consultas y tratamientos.
+ <b>Negrita</b>: identificador.
+ //Cursiva//: referencia a otro archivo.
+end note
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+!include estilo2.iuml
+hide footbox
+actor Operador as O
+participant ":PanelConsultas" as P
+participant ":Controlador\nVeterinaria" as C
+participant ":Gestion\nVeterinaria" as G
+participant ":Archivo\nConsultas" as A
+participant "<<utility>>\nArchivoUtil" as U
+participant "c:Consulta" as K
+O -> P ++ : pulsa Registrar consulta
+P -> K ** : new Consulta(id, fecha, motivo, diagnostico, observaciones)
+P -> C ++ : registrarConsulta(c,\nidMascota, idVeterinario)
+C -> G ++ : validarConsulta(c,\nidMascota, idVeterinario)
+return
+C -> G ++ : validarFechaNoFutura(c)
+return
+break los datos no son válidos
+ C --> P : VeterinariaException
+ P --> O : muestra el motivo
+end
+C -> K : setMascota(mascota), setVeterinario(veterinario)
+C -> A ++ : guardar(c)
+A -> U ++ : guardar("consultas.txt",\nc, "")
+U -> K ++ : aLineaArchivo()
+return línea
+U -> U : escribir la línea
+return
+return
+break falla la escritura
+ C --> P : PersistenciaException
+ P --> O : muestra el motivo
+end
+C -> G ++ : agregarConsulta(c,\nidMascota, idVeterinario)
+return
+return
+P -> P : actualizarDatos()
+P --> O -- : confirma el registro
+@enduml

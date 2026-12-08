@@ -1,0 +1,26 @@
+# Pruebas de adaptación a la pantalla
+# Fecha: 07/12/2026 12:08 | openjdk version "21.0.13.1" 2026-11-17 | javac --release 17 | Linux, Swing estándar (sin FlatLaf)
+OK 01: 1024x600: la ventana cabe completa (1024x600)
+OK 02: 1024x600: en Clientes se alcanzan el botón y la tabla
+OK 03: 1024x600: en Consultas se alcanzan el botón y la tabla
+OK 04: 1024x600: en Mascotas se alcanzan el botón y la tabla
+OK 05: 1024x600: en Tratamientos se alcanzan el botón y la tabla
+OK 06: 1024x600: en Veterinarios se alcanzan el botón y la tabla
+OK 07: 1024x600: el botón Salir es visible
+PRUEBA FINALIZADA: 7 comprobaciones correctas
+OK 01: 1280x720: la ventana cabe completa (1200x720)
+OK 02: 1280x720: en Clientes se alcanzan el botón y la tabla
+OK 03: 1280x720: en Consultas se alcanzan el botón y la tabla
+OK 04: 1280x720: en Mascotas se alcanzan el botón y la tabla
+OK 05: 1280x720: en Tratamientos se alcanzan el botón y la tabla
+OK 06: 1280x720: en Veterinarios se alcanzan el botón y la tabla
+OK 07: 1280x720: el botón Salir es visible
+PRUEBA FINALIZADA: 7 comprobaciones correctas
+OK 01: 1366x768: la ventana cabe completa (1200x760)
+OK 02: 1366x768: en Clientes se alcanzan el botón y la tabla
+OK 03: 1366x768: en Consultas se alcanzan el botón y la tabla
+OK 04: 1366x768: en Mascotas se alcanzan el botón y la tabla
+OK 05: 1366x768: en Tratamientos se alcanzan el botón y la tabla
+OK 06: 1366x768: en Veterinarios se alcanzan el botón y la tabla
+OK 07: 1366x768: el botón Salir es visible
+PRUEBA FINALIZADA: 7 comprobaciones correctas

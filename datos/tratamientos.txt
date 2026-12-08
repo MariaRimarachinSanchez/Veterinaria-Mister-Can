@@ -1,0 +1,3 @@
+40;Control preventivo;Seguimiento general;7 días;45.5;30
+41;Tratamiento dérmico;Baño medicado semanal;21 días;80.0;31
+42;Terapia física;Ejercicios guiados;14 días;120.0;32

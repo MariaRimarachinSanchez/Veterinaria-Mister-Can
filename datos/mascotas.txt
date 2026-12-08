@@ -1,0 +1,4 @@
+10;Luna;Perro;Labrador;3;1
+11;Simón;Gato;Siamés;5;2
+12;Rocky;Perro;Bóxer;7;3
+13;Nala;Gato;Mestizo;1;1

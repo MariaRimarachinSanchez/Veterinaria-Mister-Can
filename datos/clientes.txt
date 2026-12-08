@@ -1,0 +1,3 @@
+1;Ana Torres;900000001;Av. Balta 120, Chiclayo
+2;Luis Ramírez;900000002;Calle Elías Aguirre 45, Chiclayo
+3;Rosa Díaz;900000003;Los Parques 310, Chiclayo

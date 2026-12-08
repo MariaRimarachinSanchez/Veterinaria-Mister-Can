@@ -1,0 +1,25 @@
+skinparam dpi 200
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #234B41
+skinparam ClassBorderColor #234B41
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #E4F0E9
+skinparam PackageBorderColor #6B8A7E
+skinparam PackageBackgroundColor #FAFCFB
+skinparam ActorBorderColor #234B41
+skinparam UsecaseBorderColor #234B41
+skinparam UsecaseBackgroundColor #E4F0E9
+skinparam ParticipantBorderColor #234B41
+skinparam ParticipantBackgroundColor #E4F0E9
+skinparam SequenceLifeLineBackgroundColor #E4F0E9
+skinparam SequenceLifeLineBorderColor #234B41
+skinparam ActivityBorderColor #234B41
+skinparam ActivityBackgroundColor #E4F0E9
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #234B41
+skinparam NoteBackgroundColor #FFFDF2
+skinparam NoteBorderColor #B8A972
+hide circle

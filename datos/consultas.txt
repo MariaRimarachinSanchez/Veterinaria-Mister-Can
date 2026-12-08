@@ -1,0 +1,4 @@
+30;16/11/2026;Revisión anual;Saludable;Vacunas al día;10;20
+31;20/11/2026;Picazón;Dermatitis leve;Evitar nuevo champú;11;21
+32;27/11/2026;Cojera;Esguince leve;Reposo relativo;12;20
+33;01/12/2026;Control;Evolución favorable;;10;20

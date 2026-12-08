@@ -1,0 +1,33 @@
+@startuml
+!include estilo2.iuml
+hide footbox
+actor Operador as O
+participant ":PanelHistorial" as P
+participant ":ControladorVeterinaria" as C
+participant ":GestionVeterinaria" as G
+participant "c:Consulta" as K
+O -> P ++ : elige una mascota
+alt hay una mascota elegida
+ P -> C ++ : historial(idMascota)
+ C -> G ++ : historialMascota(idMascota)
+ G -> G : buscarMascota(idMascota)
+ loop por cada consulta c registrada
+  G -> K ++ : getMascota()
+  return mascota
+  opt es la mascota elegida
+   G -> G : agregar c al historial
+  end
+ end
+ G -> G : ordenar por fecha descendente
+ return historial: List<Consulta>
+ return historial
+ loop por cada consulta c del historial
+  P -> K ++ : getVeterinario(), getTratamiento()
+  return datos relacionados
+ end
+ P --> O : muestra las consultas y sus tratamientos
+else no hay mascotas registradas
+ P --> O : informa que no hay mascotas
+end
+deactivate P
+@enduml

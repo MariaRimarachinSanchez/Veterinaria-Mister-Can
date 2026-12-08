@@ -1,0 +1,49 @@
+@startuml
+!include estilo.iuml
+class ControladorVeterinaria
+abstract class "ArchivoTexto<T extends Registrable>" as AT {
+ - archivo: String {readOnly}
+ - cantidadCampos: int {readOnly}
+ # ArchivoTexto(archivo: String, cantidadCampos: int)
+ + guardar(registro: T): void
+ # guardar(registro: T, sufijo: String): void
+ + cargar(gestion: GestionVeterinaria): List<String>
+ # {abstract} interpretar(campos: String[], gestion: GestionVeterinaria): void
+}
+class ArchivoClientes
+class ArchivoMascotas
+class ArchivoVeterinarios
+class ArchivoConsultas
+class ArchivoTratamientos {
+ + guardar(tratamiento: Tratamiento, idConsulta: int): void
+}
+class ArchivoUtil <<utility>> {
+ + {static} carpetaDatos(): Path
+ + {static} guardar(archivo: String, registro: Registrable, sufijo: String): void
+ + {static} separar(linea: String, cantidad: int): String[]
+}
+class BloqueoDatos {
+ + {static} adquirir(): BloqueoDatos
+ + close(): void
+}
+interface AutoCloseable <<interface>>
+interface Registrable <<interface>> {
+ + aLineaArchivo(): String
+}
+class GestionVeterinaria
+ControladorVeterinaria "1" *-- "1 " ArchivoClientes
+ControladorVeterinaria "1" *-- "1 " ArchivoMascotas
+ControladorVeterinaria "1" *-- "1 " ArchivoVeterinarios
+ControladorVeterinaria "1" *-- "1 " ArchivoConsultas
+ControladorVeterinaria "1" *-- "1 " ArchivoTratamientos
+ArchivoClientes --|> AT : T = Cliente
+ArchivoMascotas --|> AT : T = Mascota
+ArchivoVeterinarios --|> AT : T = Veterinario
+ArchivoConsultas --|> AT : T = Consulta
+ArchivoTratamientos --|> AT : T = Tratamiento
+AT ..> ArchivoUtil : <<use>>
+AT ..> GestionVeterinaria : <<use>>
+ArchivoUtil ..> Registrable : <<use>>
+AutoCloseable <|.. BloqueoDatos
+BloqueoDatos .right.> ArchivoUtil : <<use>>
+@enduml

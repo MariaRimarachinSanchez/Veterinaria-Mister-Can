@@ -1,0 +1,23 @@
+# Demostración de polimorfismo
+# Fecha: 07/12/2026 12:09 | openjdk version "21.0.13.1" 2026-11-17 | javac --release 17 | Linux, Swing estándar (sin FlatLaf)
+===== POLIMORFISMO POR HERENCIA =====
+Rol: Cliente
+ID cliente: 1
+Nombre: Ana Pérez
+Teléfono: 987654321
+Dirección: Chiclayo
+-------------------------
+Rol: Veterinario
+ID veterinario: 1
+Código de empleado: VET-1
+Nombre: Carlos Pérez
+Especialidad: Medicina general
+Teléfono: 987123456
+-------------------------
+===== POLIMORFISMO POR INTERFAZ =====
+ID 1 -> 1;Ana Pérez;987654321;Chiclayo
+ID 1 -> 1;Carlos Pérez;Medicina general;987123456
+ID 1 -> 1;Luna;Perro;Labrador;3;1
+ID 1 -> 1;01/12/2026;Revisión general;Saludable;Control preventivo;1;1
+ID 1 -> 1;Control preventivo;Seguimiento;7 días;45.5
+===== PRUEBA FINALIZADA =====

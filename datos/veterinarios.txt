@@ -1,0 +1,2 @@
+20;Carlos Vega;Medicina general;900000010
+21;José Salas;Dermatología;900000011

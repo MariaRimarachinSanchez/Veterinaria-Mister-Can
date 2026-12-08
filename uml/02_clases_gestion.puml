@@ -1,0 +1,62 @@
+@startuml
+!include estilo.iuml
+class ControladorVeterinaria {
+ - incidencias: List<String>
+ + ControladorVeterinaria(gestion: GestionVeterinaria)
+ + iniciar(): void
+ + getIncidencias(): List<String>
+ + isSoloConsulta(): boolean
+ + registrarCliente(cliente: Cliente): void
+ + registrarMascota(mascota: Mascota, idPropietario: int): void
+ + registrarVeterinario(veterinario: Veterinario): void
+ + registrarConsulta(consulta: Consulta, idMascota: int, idVeterinario: int): void
+ + registrarTratamiento(idConsulta: int, tratamiento: Tratamiento): void
+ + buscarClientes(nombre: String): List<Cliente>
+ + historial(idMascota: int): List<Consulta>
+ + reporte(): ReporteConsultas
+}
+class GestionVeterinaria {
+ + validarCliente(cliente: Cliente): void
+ + validarConsulta(consulta: Consulta, idMascota: int, idVeterinario: int): void
+ + validarFechaNoFutura(consulta: Consulta): void
+ + agregarCliente(cliente: Cliente): void
+ + agregarVeterinario(veterinario: Veterinario): void
+ + agregarMascota(mascota: Mascota, idPropietario: int): void
+ + agregarConsulta(consulta: Consulta, idMascota: int, idVeterinario: int): void
+ + asignarTratamiento(idConsulta: int, tratamiento: Tratamiento): void
+ + buscarMascota(id: int): Mascota
+ + buscarClientes(nombre: String): List<Cliente>
+ + historialMascota(idMascota: int): List<Consulta>
+ + generarReporte(): ReporteConsultas
+}
+class ReporteConsultas {
+ - conTratamiento: int {readOnly}
+ - costoTotal: BigDecimal {readOnly}
+ + getTotal(): int
+ + getConTratamiento(): int
+ + getSinTratamiento(): int
+ + getCostoTotal(): BigDecimal
+}
+class Validador <<utility>> {
+ + {static} id(id: int): int
+ + {static} texto(valor: String, campo: String): String
+ + {static} telefono(telefono: String): String
+ + {static} edad(edad: int): int
+ + {static} costo(costo: double): double
+ + {static} fecha(fecha: String): LocalDate
+}
+class Cliente
+class Mascota
+class Veterinario
+class Consulta
+class Tratamiento
+ControladorVeterinaria "1" --> "1 " GestionVeterinaria : - gestion
+GestionVeterinaria "1" o-- "0..*" Cliente : - clientes
+GestionVeterinaria "1" o-- "0..*" Mascota : - mascotas
+GestionVeterinaria "1" o-- "0..*" Veterinario : - veterinarios
+GestionVeterinaria "1" o-- "0..*" Consulta : - consultas
+GestionVeterinaria "1" o-- "0..*" Tratamiento : - tratamientos
+GestionVeterinaria ..> ReporteConsultas : <<create>>
+GestionVeterinaria ..> Validador : <<use>>
+ReporteConsultas "1" o-- "0..*" Consulta : - consultas
+@enduml

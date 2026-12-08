@@ -1,0 +1,6 @@
+# Compilación
+# Fecha: 07/12/2026 12:09 | openjdk version "21.0.13.1" 2026-11-17 | javac --release 17 | Linux, Swing estándar (sin FlatLaf)
+Archivos fuente: 39
+Código de salida: 0 (0 = sin errores)
+Advertencias: 0
+Advertencias de JavaDoc: 0

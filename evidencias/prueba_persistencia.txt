@@ -1,0 +1,53 @@
+# Pruebas de persistencia y reglas de negocio
+# Fecha: 07/12/2026 12:08 | openjdk version "21.0.13.1" 2026-11-17 | javac --release 17 | Linux, Swing estándar (sin FlatLaf)
+--- Regresión: los 9 casos de la versión anterior ---
+OK 01: Cinco TXT con BOM y sin salto final: se conservan los dos registros de cada tipo
+OK 02: Todas las relaciones se recuperan al reabrir
+OK 03: Búsquedas sin tildes ni mayúsculas
+OK 04: Teléfono inválido -> "Teléfono: use de 7 a 9 dígitos, sin espacios."
+OK 05: Edad excesiva -> "Edad: debe estar entre 0 y 100 años."
+OK 06: Fecha futura -> "Fecha: no puede ser futura."
+OK 07: Segundo tratamiento en la misma consulta -> "La consulta 30 ya tiene un tratamiento."
+OK 08: Costo excesivo -> "Costo: use un importe de 0 a 1000000 con un máximo de dos decimales."
+OK 09: Línea dañada: se informa archivo, línea y motivo sin perder registros válidos
+--- Identificadores de registros dañados ---
+OK 10: Reutilizar el ID de un cliente dañado -> "Modo de solo consulta: corrija los archivos de datos indicados al iniciar y vuelva a abrir el sistema."
+OK 11: El archivo dañado no se modifica
+OK 12: Solo consulta: ningún módulo permite registrar -> "Modo de solo consulta: corrija los archivos de datos indicados al iniciar y vuelva a abrir el sistema."
+OK 13: Al corregir el archivo, la mascota conserva a su propietaria original
+OK 14: Archivo de clientes eliminado: tampoco se reutiliza su ID -> "Modo de solo consulta: corrija los archivos de datos indicados al iniciar y vuelva a abrir el sistema."
+--- Archivos ---
+OK 15: Las líneas vacías se ignoran sin aviso
+OK 16: Archivo con otra codificación: se informa
+OK 17: ID repetido en el archivo: se informa la línea
+OK 18: Referencia inexistente: se informa el motivo exacto
+--- Fallo de escritura: no se agrega a memoria ---
+OK 19: Escritura imposible en clientes.txt -> "No se pudo guardar en clientes.txt. Revise los permisos y el espacio en disco."
+OK 20: La memoria no cambió tras el fallo en clientes.txt
+OK 21: Escritura imposible en mascotas.txt -> "No se pudo guardar en mascotas.txt. Revise los permisos y el espacio en disco."
+OK 22: La memoria no cambió tras el fallo en mascotas.txt
+OK 23: Escritura imposible en veterinarios.txt -> "No se pudo guardar en veterinarios.txt. Revise los permisos y el espacio en disco."
+OK 24: La memoria no cambió tras el fallo en veterinarios.txt
+OK 25: Escritura imposible en consultas.txt -> "No se pudo guardar en consultas.txt. Revise los permisos y el espacio en disco."
+OK 26: La memoria no cambió tras el fallo en consultas.txt
+OK 27: Escritura imposible en tratamientos.txt -> "No se pudo guardar en tratamientos.txt. Revise los permisos y el espacio en disco."
+OK 28: La memoria no cambió tras el fallo en tratamientos.txt
+--- Tratamientos y setters ---
+OK 29: Tratamiento sin consulta -> "No existe una consulta con ID 999."
+OK 30: Tratamiento sin consulta directamente en la gestión -> "No existe una consulta con ID 1."
+OK 31: setNombre vacío -> "Nombre: es obligatorio."
+OK 32: setTelefono con guion -> "Teléfono: use de 7 a 9 dígitos, sin espacios."
+OK 33: setDireccion con punto y coma -> "Dirección: no use punto y coma ni saltos de línea."
+OK 34: setEdad negativa -> "Edad: debe estar entre 0 y 100 años."
+OK 35: setPropietario nulo -> "La mascota debe tener un propietario."
+OK 36: setFecha inexistente -> "Fecha: use una fecha real con formato dd/MM/aaaa."
+OK 37: setCosto con tres decimales -> "Costo: use un importe de 0 a 1000000 con un máximo de dos decimales."
+OK 38: setTratamiento cuando ya existe uno -> "La consulta 30 ya tiene un tratamiento."
+OK 39: Un setter válido se aplica y los rechazados conservan el valor anterior
+--- Instancias y escrituras simultáneas ---
+OK 40: Una segunda ventana (otro proceso) es rechazada
+OK 41: Al cerrar la primera, otra ventana puede abrirse
+OK 42: 400 escrituras desde 8 hilos: ninguna línea se mezcla ni se pierde
+--- Protección de los datos originales ---
+OK 43: La carpeta datos del proyecto no cambió (5 archivos comparados)
+PRUEBA FINALIZADA: 43 comprobaciones correctas

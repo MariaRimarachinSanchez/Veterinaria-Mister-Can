@@ -1,0 +1,28 @@
+@startuml
+!include estilo2.iuml
+start
+:Abrir el módulo Consultas;
+:Elegir mascota y veterinario;
+:Ingresar fecha, motivo y diagnóstico;
+:Pulsar Registrar consulta;
+if (¿Los datos tienen formato válido?) then (sí)
+ if (¿El sistema permite registrar?) then (sí)
+  if (¿El ID es nuevo, existen las referencias\ny la fecha no es futura?) then (sí)
+   :Escribir la línea en consultas.txt;
+   if (¿Se guardó correctamente?) then (sí)
+    :Agregar la consulta a la memoria;
+    :Actualizar la tabla;
+    :Confirmar el registro;
+    stop
+   else (no)
+   endif
+  else (no)
+  endif
+ else (no)
+ endif
+else (no)
+endif
+:Mostrar el motivo del error;
+:Conservar los datos del formulario;
+stop
+@enduml

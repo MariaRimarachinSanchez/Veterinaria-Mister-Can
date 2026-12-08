@@ -1,0 +1,24 @@
+@startuml
+!include estilo.iuml
+class RuntimeException <<java.lang>>
+class VeterinariaException {
+ + VeterinariaException(mensaje: String)
+}
+class DatoInvalidoException {
+ + DatoInvalidoException(mensaje: String)
+}
+class RegistroDuplicadoException {
+ + RegistroDuplicadoException(mensaje: String)
+}
+class RegistroNoEncontradoException {
+ + RegistroNoEncontradoException(mensaje: String)
+}
+class PersistenciaException {
+ + PersistenciaException(mensaje: String)
+}
+RuntimeException <|-- VeterinariaException
+VeterinariaException <|-- DatoInvalidoException
+VeterinariaException <|-- RegistroDuplicadoException
+VeterinariaException <|-- RegistroNoEncontradoException
+VeterinariaException <|-- PersistenciaException
+@enduml

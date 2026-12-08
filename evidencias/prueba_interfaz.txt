@@ -1,0 +1,33 @@
+# Pruebas de la interfaz gráfica
+# Fecha: 07/12/2026 12:08 | openjdk version "21.0.13.1" 2026-11-17 | javac --release 17 | Linux, Swing estándar (sin FlatLaf)
+--- Las 10 comprobaciones gráficas de la versión anterior ---
+OK 01: Registrar cliente
+OK 02: ID duplicado no se guarda -> "Ya existe un cliente con ID 1."
+OK 03: Registrar mascota vinculada a su propietaria
+OK 04: Registrar veterinario
+OK 05: Fecha inexistente no se guarda -> "Fecha: use una fecha real con formato dd/MM/aaaa."
+OK 06: Registrar consulta
+OK 07: Registrar tratamiento asignado a la consulta
+OK 08: Al cerrar y reabrir se recuperan los cinco archivos
+OK 09: Al reabrir se recuperan todas las relaciones
+OK 10: Reporte con costo de S/ 45.50
+--- Búsquedas desde la interfaz ---
+OK 11: Buscar "simon" muestra a Simón
+OK 12: Buscar sin coincidencias -> "No se encontraron mascotas."
+OK 13: Mostrar todos restablece la tabla
+OK 14: Buscar cliente sin distinguir mayúsculas
+OK 15: Buscar veterinario sin tilde
+OK 16: Buscar consulta por veterinario
+OK 17: Buscar tratamiento por nombre
+--- Validaciones desde la interfaz ---
+OK 18: Teléfono inválido -> "Teléfono: use de 7 a 9 dígitos, sin espacios."
+OK 19: ID no numérico -> "ID: escriba un número entero."
+OK 20: Punto y coma -> "Nombre: no use punto y coma ni saltos de línea."
+OK 21: Fecha futura -> "Fecha: no puede ser futura."
+OK 22: Sin consultas pendientes no se registra tratamiento -> "No hay consultas pendientes de tratamiento."
+OK 23: Consulta sin observaciones se acepta
+OK 24: Costo con coma -> "Costo: use números con punto y hasta dos decimales."
+OK 25: Historial ordenado del más reciente al más antiguo
+--- Modo de solo consulta ---
+OK 26: Con datos dañados no se permite reutilizar un ID -> "Modo de solo consulta: corrija los archivos de datos indicados al iniciar y vuelva a abrir el sistema."
+PRUEBA FINALIZADA: 26 comprobaciones correctas
