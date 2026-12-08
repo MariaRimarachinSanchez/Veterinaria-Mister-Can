@@ -1,0 +1,17 @@
+# Compilación
+/target/
+*.class
+
+# NetBeans y otros entornos
+/nbproject/private/
+nb-configuration.xml
+.idea/
+*.iml
+.vscode/
+
+# Archivo temporal que indica que el programa está abierto
+/datos/.bloqueo
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
